@@ -1,18 +1,31 @@
-# Packaged extensions and local signing credentials
+# Release packages, generated palettes and Chrome metadata
 /dist/
 *.crx
 *.zip
+/extension/_metadata/
+
+# Extension signing keys and certificates
 *.pem
 *.key
 *.p12
+*.pfx
+*.jks
+
+# Local settings and Chrome Web Store credentials at any depth
 .env
 .env.*
 !.env.example
 *.local
-/credentials.json
-/client_secret*.json
+.webstore*/
+credentials*.json
+client_secret*.json
+client-secret*.json
+refresh_token*.json
+refresh-token*.json
+service-account*.json
+service_account*.json
 
-# Development tools and test output
+# Node tooling, logs and test results
 node_modules/
 .cache/
 *.log
@@ -20,7 +33,7 @@ node_modules/
 /playwright-report/
 /test-results/
 
-# Disposable browser profiles
+# Disposable Chrome profiles
 /.chrome-profile*/
 /chrome-profile*/
 /user-data-dir/
@@ -32,10 +45,3 @@ node_modules/
 *.swp
 .DS_Store
 Thumbs.db
-
-# Chrome-generated extension metadata and local Web Store OAuth files
-/extension/_metadata/
-/.webstore*/
-*.pfx
-*.jks
-/refresh-token.json

@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { themes } from '../extension/themes.js'
 
@@ -61,11 +61,15 @@ const manifests = themes.map(theme => {
   return file
 })
 
-const files = readdirSync(extension, { recursive: true, withFileTypes: true })
-  .filter(entry => entry.isFile())
-  .map(entry => relative(extension, join(entry.parentPath, entry.name)))
-  .filter(file => !/(^|\/)([.-]|node_modules\/|_metadata\/|credentials\.json|client_secret)/i.test(file))
-  .filter(file => /\.(html|css|m?js|json|png|svg|jpe?g|webp|avif|woff2?|ttf|otf|txt)$|\b(LICENSE|OFL)$/i.test(file))
+// Package only runtime assets. Local files can be ignored by Git and still exist on disk.
+const files = [
+  'manifest.json', manifest.chrome_url_overrides.newtab, manifest.action.default_popup,
+  'newtab.css', 'ui.css',
+  'links.js', 'newtab.js', 'picker.js', 'places.js', 'rain.js', 'themes.js', 'ui.js',
+  'fonts/manrope.woff2', 'fonts/OFL.txt',
+  'icons/chevron.svg', 'icons/mark.svg', ...Object.values(manifest.icons),
+  ...themes.map(theme => theme.art),
+]
 
 archive('themeone.zip', extension, files)
 // Check at packaging time only. Private and offline builds have no repository link.

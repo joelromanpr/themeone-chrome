@@ -7,8 +7,8 @@ const paths = {
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
   plus: '<path d="M12 4v16M4 12h16"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
-  prev: '<path d="m15 5-7 7 7 7"/>',
-  next: '<path d="m9 5 7 7-7 7"/>',
+  prev: '<path d="m15.5 5-7 7 7 7"/>',
+  next: '<path d="m8.5 5 7 7-7 7"/>',
   pause: '<path d="M8 5v14m8-14v14" stroke-width="3.3"/>',
   play: '<path d="m6 4 13 8-13 8Z" fill="currentColor"/>',
   shuffle: '<path d="M3 6h2c5.5 0 8.5 12 14 12h2m-4-4 4 4-4 4M3 18h2c2.3 0 3.6-1.8 4.8-3.4m4.4-5.2C15.5 7.6 17 6 19 6h2m-4-4 4 4-4 4"/>',
@@ -52,10 +52,41 @@ export function randomTheme(themes) {
   save({ theme: other[Math.floor(Math.random() * other.length)].id })
 }
 
+// The toolbar icon and New Tab favicon use the same artwork and palette.
+function updateIcons(color, base) {
+  const canvas = document.createElement('canvas')
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })
+  const imageData = {}
+  for (const size of [16, 24, 32, 48]) {
+    canvas.width = canvas.height = size
+    ctx.scale(size / 64, size / 64)
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.roundRect(0, 0, 64, 64, 13)
+    ctx.fill()
+    ctx.fillStyle = base
+    ctx.fill(new Path2D('M12 8h48l-8 16H4zm8 20h16L22 56H6z'))
+    ctx.globalAlpha = .78
+    ctx.fill(new Path2D('M41 28h13L40 56H27z'))
+    imageData[size] = ctx.getImageData(0, 0, size, size)
+  }
+  chrome.action.setIcon({ imageData })
+  chrome.action.setTitle({ title: 'ThemeOne · ' + active().name + ' — Change theme' })
+  const favicon = $('link[rel=icon]')
+  if (favicon) favicon.href = canvas.toDataURL()
+}
+
 function setPalette() {
-  document.documentElement.style.setProperty('--accent', accent())
-  document.documentElement.style.setProperty('--base', active().base)
-  document.documentElement.classList.toggle('contrast', prefs.contrast)
+  const root = document.documentElement
+  root.classList.toggle('contrast', prefs.contrast)
+  const color = accent()
+  // A custom accent also tints the dark surfaces, including Matrix Signal's Ice and Amber modes.
+  const base = color === active().accent ? active().base : '#121216'
+  if (root.dataset.theme === active().id && root.style.getPropertyValue('--accent') === color) return
+  root.dataset.theme = active().id
+  root.style.setProperty('--accent', color)
+  root.style.setProperty('--base', base)
+  updateIcons(color, base)
 }
 
 setPalette()

@@ -119,14 +119,33 @@ function renderSettings() {
       <section>
         <h2>New Tab</h2>
         ${toggle('Clock and date', 'clock')}
-        <label>Time format<select data-pref="format">
-          <option value="auto">System</option><option value="12">12-hour</option><option value="24">24-hour</option>
-        </select></label>
         ${toggle('Search bar', 'search')}
         ${toggle('Shortcuts', 'shortcuts')}
         ${toggle('High contrast', 'contrast')}
+        <label class="time-format">Time format<select data-pref="format">
+          <option value="auto">System</option><option value="12">12-hour</option><option value="24">24-hour</option>
+        </select></label>
       </section>
+      <nav class="credits" aria-label="ThemeOne links"></nav>
     </div>`
+
+  const links = [['@joelromanpr on X', 'https://x.com/joelromanpr']]
+  const { homepage_url: repo, version_name: release } = chrome.runtime.getManifest()
+  if (repo) links.push(['GitHub', repo])
+  for (const [label, href] of links) {
+    const link = document.createElement('a')
+    link.href = href
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.textContent = label
+    link.insertAdjacentHTML('beforeend', icon('arrow'))
+    panel.querySelector('.credits').append(link)
+  }
+
+  const version = document.createElement('span')
+  version.className = 'release'
+  version.textContent = release
+  panel.querySelector('.credits').append(version)
 
   const colors = [
     [signal ? 'Mint' : 'Original', active().accent], ['Ice', '#88e5ff'],
@@ -158,6 +177,7 @@ function syncSettings() {
     if (el.type === 'checkbox') el.checked = prefs[el.dataset.pref]
     else el.value = prefs[el.dataset.pref]
   })
+  $('.time-format').hidden = !prefs.clock
   $('#dim').value = look().dim ?? active().dim
   if ($('#density')) {
     $('#density').value = prefs.density

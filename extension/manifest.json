@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "ThemeOne — New Tab Themes",
   "short_name": "ThemeOne",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "version_name": "2026.12.28",
   "description": "Style your New Tab with 25 original themes, Matrix Signal rain, a customizable clock, search and shortcuts. Saved locally.",
   "icons": {
     "16": "icons/16.png",
@@ -17,6 +18,6 @@
   "permissions": ["storage", "search"],
   "chrome_url_overrides": { "newtab": "newtab.html" },
   "content_security_policy": {
-    "extension_pages": "default-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    "extension_pages": "default-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
   }
 }

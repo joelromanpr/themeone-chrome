@@ -21,7 +21,9 @@ node --test
 node scripts/build.mjs
 ```
 
-The build writes both ZIP files and unpacked Chrome palettes to `dist/`.
+Use a dotted release date such as `2026.12.28` for `version_name` in `extension/manifest.json`. Increment the separate numeric `version` for Chrome updates, including same-day fixes.
+
+The build writes both ZIP files and unpacked Chrome palettes to `dist/`. At packaging time it checks the public GitHub API without credentials. Only a confirmed public repository gets a GitHub link in the packaged Customize panel. Rebuild and distribute an update after changing repository visibility. The installed extension never polls GitHub.
 
 - Switch themes from the popup, reopen New Tab, and confirm the choice persists.
 - Check Tab, Enter, Escape, high contrast, and reduced motion. Try a narrow window.

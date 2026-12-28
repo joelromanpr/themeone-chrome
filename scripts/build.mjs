@@ -8,7 +8,8 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const extension = join(root, 'extension')
 const dist = join(root, 'dist')
 const palettes = join(dist, 'themes')
-const { version } = JSON.parse(readFileSync(join(extension, 'manifest.json'), 'utf8'))
+const manifest = JSON.parse(readFileSync(join(extension, 'manifest.json'), 'utf8'))
+const { version } = manifest
 
 function archive(name, cwd, files) {
   const output = join(dist, name)
@@ -48,7 +49,7 @@ function nativeTheme(theme) {
     ntp_text: text,
     ntp_link: accent,
   }
-  return { manifest_version: 3, name: `ThemeOne — ${theme.name}`, version, theme: { colors } }
+  return { manifest_version: 3, name: `ThemeOne — ${theme.name}`, version, version_name: manifest.version_name, theme: { colors } }
 }
 
 mkdirSync(palettes, { recursive: true })
@@ -67,5 +68,19 @@ const files = readdirSync(extension, { recursive: true, withFileTypes: true })
   .filter(file => /\.(html|css|m?js|json|png|svg|jpe?g|webp|avif|woff2?|ttf|otf|txt)$|\b(LICENSE|OFL)$/i.test(file))
 
 archive('themeone.zip', extension, files)
+// Check at packaging time only. Private and offline builds have no repository link.
+const repo = 'joelromanpr/themeone-chrome'
+const metadata = await fetch('https://api.github.com/repos/' + repo, { signal: AbortSignal.timeout(3000) })
+  .then(response => response.ok ? response.json() : null)
+  .catch(() => null)
+if (metadata?.visibility === 'public' && metadata.full_name === repo) {
+  const staging = join(dist, 'metadata')
+  mkdirSync(staging, { recursive: true })
+  manifest.homepage_url = 'https://github.com/' + repo
+  writeFileSync(join(staging, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+  execFileSync('zip', ['-Xq', join(dist, 'themeone.zip'), 'manifest.json'], { cwd: staging })
+}
+console.log('Repository link:', manifest.homepage_url ?? 'hidden')
+
 archive('themeone-palettes.zip', palettes, manifests)
-console.log(`Packaged ThemeOne ${version} and ${manifests.length} Chrome palettes in dist/`)
+console.log(`Packaged ThemeOne ${manifest.version_name} (v${version}) and ${manifests.length} Chrome palettes in dist/`)

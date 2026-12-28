@@ -1,36 +1,43 @@
 # Contributing to ThemeOne
 
-Load `extension/` at `chrome://extensions` with Developer mode enabled. After a change, reload the extension and open a fresh tab.
+Load `extension/` directly in Chrome using the [local installation steps](README.md#install-locally). After editing, reload the extension and open a fresh tab.
 
-## Add a theme
+## Where to make changes
 
-1. Place an original or appropriately licensed 16∶9 WebP or self-contained SVG in `extension/art/`. Leave room in the middle for the clock and search field.
-2. Add the theme in `extension/themes.js`. Use a unique lowercase ID, a category from the list, a light accent, a dark base, and the default dimming percentage. The ID is also the image filename and the native palette folder.
-3. Check the artwork in the gallery and on a full tab. If the catalog size changes, update the manifest description, README, and Store listing.
+- `extension/picker.js` and `extension/ui.css` power both the toolbar popup and the New Tab drawer.
+- `extension/ui.js` handles local preferences, theme colors, and the toolbar icon.
+- `extension/newtab.js`, `extension/links.js`, and `extension/rain.js` control the page, shortcuts, and digital rain.
 
-### Country artwork
+Keep assets local and controls usable with a keyboard. Explain any new permission in the pull request. Never log searches or shortcut URLs.
 
-The 130 ready-to-use wallpapers live in `extension/art/places/`. For illustration changes, edit the scene modules in `scripts/places/`. The optional command `node scripts/places/render.mjs` uses [sharp](https://sharp.pixelplumbing.com/) to render the vector scenes and regenerate `extension/places.js`. Puerto Rico uses a separate finished illustration. The usual build and tests use the checked-in files.
+## Add an original theme
 
-## Keep the experience consistent
+1. Put a 16∶9 WebP or self-contained SVG in `extension/art/`. Use original artwork or include the required license and attribution. Leave the center clear for the clock and search field.
+2. Add a row to `originals` in `extension/themes.js`. Match the lowercase ID to the filename, select a category, and specify a light accent, dark base, and default dimming percentage.
+3. Check the thumbnail and full-size wallpaper at wide and narrow widths. If the count changes, update the manifest description and README, and flag the new total for the Store listing.
 
-The popup and New Tab drawer share `picker.js` and `ui.css`. Preferences flow through `ui.js`. Keep assets local, avoid new permissions, and keep all controls usable with the keyboard. Do not log queries or shortcut URLs.
+## Edit Country illustrations
+
+The finished wallpapers live in `extension/art/places/`. Edit the scene modules in `scripts/places/` and run `node scripts/places/render.mjs` to regenerate the vector-based artwork and `extension/places.js`. Only this step needs [sharp](https://sharp.pixelplumbing.com/). Puerto Rico uses a separate finished illustration.
 
 ## Before opening a pull request
 
-Use Node.js 22.12 or newer and the `zip` command. No dependencies to install.
+Use Node.js 22.12 or newer and the `zip` command. No package installation is needed for these checks.
 
 ```sh
 node --test
 node scripts/build.mjs
 ```
 
-Use a dotted release date such as `2026.12.28` for `version_name` in `extension/manifest.json`. Increment the separate numeric `version` for Chrome updates, including same-day fixes.
+- Switch themes from the popup and confirm the choice persists on a fresh tab.
+- Check the affected controls with Tab, Enter, and Escape. Try high contrast and reduced motion.
+- For navigation changes, edit a shortcut and confirm searches still use Chrome’s configured provider.
 
-The build writes both ZIP files and unpacked Chrome palettes to `dist/`. At packaging time it checks the public GitHub API without credentials. Only a confirmed public repository gets a GitHub link in the packaged Customize panel. Rebuild and distribute an update after changing repository visibility. The installed extension never polls GitHub.
+Target `main` with a focused change. Include the checks you ran and screenshots for visual changes. Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
-- Switch themes from the popup, reopen New Tab, and confirm the choice persists.
-- Check Tab, Enter, Escape, high contrast, and reduced motion. Try a narrow window.
-- If you changed navigation, edit a shortcut and check that searches use Chrome’s configured provider.
+## Release notes for maintainers
 
-Open a focused pull request against `main`. Include the checks you ran and screenshots for visual changes. Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and leave generated archives, credentials, and local profiles out of Git.
+- Set `version_name` to a dotted release date such as `2026.12.28`. Increment the numeric `version` for every Chrome update, including same-day fixes.
+- The build packages the files listed in `scripts/build.mjs`, manifest icons, and catalog artwork. Add new runtime files to the package list when needed. Keep credentials and personal Chrome profiles outside the project.
+- Upload only `dist/themeone.zip` to the Chrome Web Store. Publish the optional `dist/themeone-palettes.zip` alongside the extension on GitHub.
+- The build checks the public GitHub API without credentials before adding the repository link to Customize. Rebuild after making the repository public. The installed extension never polls GitHub.

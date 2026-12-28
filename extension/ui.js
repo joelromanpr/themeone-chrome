@@ -49,7 +49,7 @@ export const look = () => prefs.appearance[active().id] ?? {}
 export const accent = () => look().accent ?? active().accent
 export function randomTheme(themes) {
   const other = themes.filter(theme => theme.id !== prefs.theme)
-  save({ theme: other[Math.floor(Math.random() * other.length)].id })
+  if (other.length) save({ theme: other[Math.floor(Math.random() * other.length)].id })
 }
 
 // The toolbar icon and New Tab favicon use the same artwork and palette.

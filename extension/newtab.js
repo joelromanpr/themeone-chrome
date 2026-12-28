@@ -1,4 +1,5 @@
-import { themes, nextTheme, destination } from './themes.js'
+import { destinations } from './places.js'
+import { originals, nextTheme, destination } from './themes.js'
 import { $, labelButton, prefs, save, active, look, accent, icon, randomTheme } from './ui.js'
 import { renderLinks } from './links.js'
 import { openPicker } from './picker.js'
@@ -46,11 +47,17 @@ function render() {
   const theme = active()
   const wall = $('#wall')
   wall.style.backgroundImage = 'url("' + theme.art + '")'
+  wall.style.setProperty('--focus', (theme.focus ?? 50) + '%')
   wall.style.setProperty('--grade', cityGrade[accent()] ?? 'hue-rotate(21deg)')
   wall.style.setProperty('--dim', (look().dim ?? theme.dim) / 100)
   document.body.classList.toggle('signal', theme.id === 'signal')
   current.innerHTML = icon(theme.id === 'signal' ? 'rain' : 'gallery') + '<span>' + theme.name + '</span>'
-  current.title = 'Change theme'
+  current.title = theme.landmark ? theme.landmark + ' · Change theme' : 'Change theme'
+  if (theme.landmark) {
+    const caption = document.createElement('small')
+    caption.textContent = theme.landmark
+    current.querySelector('span').append(caption)
+  }
   for (const [selector, visible] of [['#links', prefs.shortcuts], ['#search', prefs.search], ['#clock', prefs.clock]]) {
     $(selector).hidden = !visible
   }
@@ -68,7 +75,7 @@ for (const [id, step, label] of [['prev', -1, 'Previous theme'], ['next', 1, 'Ne
   control.onclick = () => save({ theme: nextTheme(prefs.theme, step).id })
 }
 labelButton($('#shuffle'), 'shuffle', 'Shuffle themes')
-$('#shuffle').onclick = () => randomTheme(themes)
+$('#shuffle').onclick = () => randomTheme(active().landmark ? destinations : originals)
 pause.onclick = () => save({ motion: !prefs.motion })
 labelButton(fullscreen, 'expand', 'Enter full screen')
 fullscreen.hidden = !document.fullscreenEnabled

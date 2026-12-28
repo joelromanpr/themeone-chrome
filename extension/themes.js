@@ -1,3 +1,5 @@
+import { destinations } from './places.js'
+
 // A single catalog drives New Tab, the popup and the native Chrome palettes.
 export const categories = [
   'Artist Series', 'Animals', 'Art & Design', 'Cars', 'Colors', 'Dark & Black',
@@ -8,7 +10,7 @@ function theme(id, name, category, accent, base, dim, format = 'webp') {
   return { id, name, category: categories[category], accent, base, dim, art: 'art/' + id + '.' + format }
 }
 
-export const themes = [
+export const originals = [
   theme('signal', 'Matrix Signal', 5, '#69ffae', '#061711', 8),
   theme('alpine', 'Alpenglow', 9, '#ffc899', '#132733', 28),
   theme('orbit', 'Blue Orbit', 10, '#83c8ff', '#07132a', 12),
@@ -36,11 +38,22 @@ export const themes = [
   theme('grid', 'Blueprint', 11, '#96f1ff', '#061a48', 10, 'svg'),
 ]
 
+export const themes = [...originals, ...destinations]
+
+const fold = text => text.normalize('NFD').replace(/\p{Mark}/gu, '').toLowerCase()
+export function matchesPlace(theme, query) {
+  const term = fold(query.trim())
+  return !term || theme.id.split('-').at(-1) === term ||
+    fold(theme.name + ' ' + theme.landmark).includes(term)
+}
+
 export const currentTheme = id => themes.find(theme => theme.id === id) ?? themes[0]
 
 export function nextTheme(id, step) {
-  const index = themes.indexOf(currentTheme(id))
-  return themes[(index + step + themes.length) % themes.length]
+  const current = currentTheme(id)
+  const collection = current.landmark ? destinations : originals
+  const index = collection.indexOf(current)
+  return collection[(index + step + collection.length) % collection.length]
 }
 
 export const defaults = {

@@ -8,6 +8,10 @@ Load `extension/` at `chrome://extensions` with Developer mode enabled. After a 
 2. Add the theme in `extension/themes.js`. Use a unique lowercase ID, a category from the list, a light accent, a dark base, and the default dimming percentage. The ID is also the image filename and the native palette folder.
 3. Check the artwork in the gallery and on a full tab. If the catalog size changes, update the manifest description, README, and Store listing.
 
+### Country artwork
+
+The 130 ready-to-use wallpapers live in `extension/art/places/`. For illustration changes, edit the scene modules in `scripts/places/`. The optional command `node scripts/places/render.mjs` uses [sharp](https://sharp.pixelplumbing.com/) to render the vector scenes and regenerate `extension/places.js`. Puerto Rico uses a separate finished illustration. The usual build and tests use the checked-in files.
+
 ## Keep the experience consistent
 
 The popup and New Tab drawer share `picker.js` and `ui.css`. Preferences flow through `ui.js`. Keep assets local, avoid new permissions, and keep all controls usable with the keyboard. Do not log queries or shortcut URLs.

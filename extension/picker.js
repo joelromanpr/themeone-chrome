@@ -1,12 +1,28 @@
-import { themes, categories, defaults } from './themes.js'
+import { destinations, regions } from './places.js'
+import { originals, categories, defaults, matchesPlace } from './themes.js'
 import { $, prefs, active, look, accent, save, icon, button, randomTheme } from './ui.js'
 
 const drawer = $('#drawer')
 const picker = $('#picker')
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)')
 let view = 'themes'
+let places = Boolean(active().landmark)
 let category = ''
+let query = ''
 let favoritesOnly = false
+let shuffle
+
+function visibleThemes() {
+  const collection = places ? destinations : originals
+  const matches = collection.filter(t => (!category || t.category === category) &&
+    (!favoritesOnly || prefs.favorites.includes(t.id)) && (!places || matchesPlace(t, query)))
+  const code = query.trim().toLowerCase()
+  if (places && code.length === 2) {
+    const exact = theme => theme.id === code || theme.id === 'us-' + code
+    matches.sort((a, b) => Number(exact(b)) - Number(exact(a)))
+  }
+  return matches
+}
 
 function renderPicker() {
   const settings = view === 'settings'
@@ -20,8 +36,8 @@ function renderPicker() {
   if (settings) {
     bar.prepend(button('prev', 'Back to themes', () => openPicker('themes')))
   } else {
-    bar.append(button('shuffle', 'Shuffle themes', () => randomTheme(themes)),
-      button('tune', 'Customize', () => openPicker('settings')))
+    shuffle = button('shuffle', 'Shuffle themes', () => randomTheme(visibleThemes()))
+    bar.append(shuffle, button('tune', 'Customize', () => openPicker('settings')))
   }
   if (drawer) bar.append(button('close', 'Close', () => drawer.close()))
   if (settings) renderSettings()
@@ -45,12 +61,37 @@ function updateStatus() {
 function renderGallery() {
   const panel = picker.querySelector('.panel')
   panel.innerHTML = `
-    <div class="filters">
-      <select aria-label="Category"><option value="">All categories</option></select>
+    <div class="collections" role="group" aria-label="Collection">
+      <button aria-pressed="${!places}">Originals</button>
+      <button aria-pressed="${places}">Country</button>
     </div>
-    <div class="tiles"></div>`
+    ${places ? '<label class="find">' + icon('search') +
+      '<input type="search" placeholder="Find a place or landmark" aria-label="Find a place or landmark" autocomplete="off" spellcheck="false"></label>' : ''}
+    <div class="filters">
+      <select aria-label="Category"><option value="">${places ? 'All places' : 'All categories'}</option></select>
+    </div>
+    <div class="tiles"></div>
+    <span class="count" role="status"></span>`
+  panel.querySelectorAll('.collections button').forEach((button, i) => {
+    button.onclick = () => {
+      if (places === Boolean(i)) return
+      places = Boolean(i)
+      category = query = ''
+      favoritesOnly = false
+      renderGallery()
+      panel.querySelectorAll('.collections button')[i].focus({preventScroll: true})
+    }
+  })
+  if (places) {
+    const field = panel.querySelector('.find input')
+    field.value = query
+    field.oninput = () => {
+      query = field.value
+      renderTiles()
+    }
+  }
   const select = panel.querySelector('select')
-  for (const name of categories) select.add(new Option(name, name))
+  for (const name of places ? regions : categories) select.add(new Option(name, name))
   select.value = category
   const heart = button('heart', 'Favorites only', () => {
     favoritesOnly = !favoritesOnly
@@ -69,15 +110,24 @@ function renderGallery() {
 function renderTiles() {
   const grid = picker.querySelector('.tiles')
   grid.replaceChildren()
-  for (const theme of themes) {
+  grid.scrollTop = 0
+  const visible = visibleThemes()
+  picker.querySelector('.count').textContent = visible.length + (visible.length === 1 ? ' theme' : ' themes')
+  shuffle.disabled = !visible.some(t => t.id !== prefs.theme)
+  for (const theme of visible) {
     const liked = prefs.favorites.includes(theme.id)
-    if ((category && theme.category !== category) || (favoritesOnly && !liked)) continue
     const tile = document.createElement('div')
     tile.className = 'tile'
     const choose = document.createElement('button')
     choose.className = 'choose'
     choose.dataset.id = theme.id
     choose.innerHTML = `<img loading="lazy" alt="" src="${theme.art}"><span>${theme.name}</span>${icon('check')}`
+    if (theme.landmark) {
+      const caption = document.createElement('small')
+      caption.textContent = theme.landmark
+      choose.append(caption)
+      choose.title = theme.name + ' · ' + theme.landmark
+    }
     choose.setAttribute('aria-pressed', theme.id === prefs.theme)
     choose.onclick = () => save({ theme: theme.id })
     const heart = button('heart', 'Favorite ' + theme.name, () => {
@@ -91,7 +141,8 @@ function renderTiles() {
     grid.append(tile)
   }
   if (!grid.childElementCount) {
-    grid.innerHTML = '<p>No favorites here yet. Turn off the heart filter and heart a theme to save it.</p>'
+    grid.innerHTML = favoritesOnly ? '<p>No favorites match. Turn off the heart filter to see more.</p>' :
+      '<p>No places found. Try another name or select All places.</p>'
   }
 }
 
@@ -108,6 +159,7 @@ function renderSettings() {
     <div class="options">
       <section>
         <h2>${active().name}</h2>
+        ${active().landmark ? '<p class="landmark">' + active().landmark + '</p>' : ''}
         <div class="swatches" role="group" aria-label="Accent color"><span>Accent</span></div>
         <label>Dim wallpaper<input type="range" min="0" max="75" id="dim" value="${look().dim ?? active().dim}"></label>
         ${signal ? `
@@ -187,6 +239,10 @@ function syncSettings() {
 }
 
 export function openPicker(page) {
+  if (drawer && !drawer.open && Boolean(active().landmark) !== places) {
+    places = Boolean(active().landmark)
+    category = query = ''
+  }
   view = page
   renderPicker()
   if (drawer && !drawer.open) drawer.showModal()
@@ -206,6 +262,7 @@ document.addEventListener('preferences', ({ detail }) => {
     $('.tiles').scrollTop = scroll
     if (selected) (picker.querySelector('[data-id="' + selected + '"] + button') ?? $('.filters button')).focus()
   } else {
+    shuffle.disabled = !visibleThemes().some(t => t.id !== prefs.theme)
     picker.querySelectorAll('.choose').forEach(el => el.setAttribute('aria-pressed', el.dataset.id === prefs.theme))
   }
   if (detail.theme) updateStatus()

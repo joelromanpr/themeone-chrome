@@ -70,6 +70,15 @@ dialog::backdrop { background: #0005; }
 .bar h1 { font-size: 22px; letter-spacing: -.035em; margin: 0 auto 0 4px; }
 .bar .round, .filters .round { background-color: var(--soft); }
 .bar .round:hover, .filters .round:hover { background-color: #ffffff20; }
+.collections { display: flex; margin: 3px 18px 8px; padding: 4px; border-radius: 13px; background: #0003; }
+.collections button { height: 33px; flex: 1; border-radius: 10px; color: var(--muted); font-size: 13px; }
+.collections [aria-pressed=true] { background: var(--accent); color: #101114; font-weight: 800; }
+.find { display: flex; gap: 10px; align-items: center; margin: 3px 18px 5px; padding: 0 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 11px; }
+.find .icon { color: var(--muted); width: 17px; }
+.find input { padding: 0; border: 0; background: none; min-width: 0; flex: 1; height: 38px; outline: none; box-shadow: none; }
+.find:focus-within { outline: 2px solid var(--accent); }
+.find input::placeholder { color: var(--muted); }
+.bar button:disabled { opacity: .42; cursor: default; }
 .panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .filters { padding: 5px 18px 12px; }
 select, #editor input {
@@ -94,6 +103,7 @@ option { background: var(--surface); }
 .filters select { flex: 1; }
 .filters [aria-pressed=true], .tile .round[aria-pressed=true] { color: var(--accent); }
 .filters [aria-pressed=true] .icon, .tile .round[aria-pressed=true] .icon { fill: currentColor; }
+.count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .tiles, .options { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .tiles {
   display: grid;
@@ -114,6 +124,13 @@ option { background: var(--surface); }
   border: 1px solid var(--line);
 }
 .choose span { font-size: 13px; padding: 0 3px 4px; }
+.choose span, .choose small { width: 100%; overflow: hidden; text-overflow: ellipsis; text-align: left; white-space: nowrap; }
+.choose[aria-pressed=true] span { padding-right: 24px; }
+.choose small { font-size: 12px; line-height: 18px; color: var(--muted); padding: 0 3px; margin-top: -9px; }
+.choose:has(small) .icon { bottom: 20px; }
+.options .landmark { margin: -7px 0 12px; font-size: 13px; }
+.current-theme { overflow-wrap: anywhere; }
+.current-theme button, .current-theme span { flex: none; }
 .popup .tiles { row-gap: 9px; }
 .popup .choose img { aspect-ratio: 1.93; }
 .choose[aria-pressed=true] img { outline: 2px solid var(--accent); outline-offset: 1px; }

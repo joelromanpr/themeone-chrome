@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { categories, defaults, destination, nextTheme, shortcutUrl, themes } from '../extension/themes.js'
+import { categories, defaults, destination, matchesPlace, nextTheme, originals, shortcutUrl, themes } from '../extension/themes.js'
+import { destinations } from '../extension/places.js'
 
 const asset = path => new URL('../extension/' + path, import.meta.url)
 
@@ -15,9 +16,23 @@ test('All categories have at least two distinct alternatives to Matrix Signal', 
   for (const theme of themes) assert.ok(existsSync(asset(theme.art)), theme.name)
 })
 
-test('Theme navigation wraps in both directions', () => {
-  assert.equal(nextTheme(defaults.theme, -1), themes.at(-1))
-  assert.equal(nextTheme(themes.at(-1).id, 1).id, defaults.theme)
+test('Navigation stays in the current collection', () => {
+  assert.equal(originals[0].id, defaults.theme)
+  for (const collection of [originals, destinations]) {
+    assert.equal(nextTheme(collection[0].id, -1), collection.at(-1))
+    assert.equal(nextTheme(collection.at(-1).id, 1), collection[0])
+  }
+})
+
+test('Country includes every state and territory and supports landmark searches', () => {
+  const codes = group => destinations.filter(t => t.category === group).map(t => t.id.slice(3)).sort().join(' ')
+  assert.equal(codes('U.S. states'), 'ak al ar az ca co ct de fl ga hi ia id il in ks ky la ma md me mi mn mo ms mt nc nd ne nh nj nm nv ny oh ok or pa ri sc sd tn tx ut va vt wa wi wv wy')
+  assert.equal(codes('U.S. territories'), 'as gu mp pr um vi')
+  assert.ok(destinations.every(t => t.landmark && t.category))
+  const find = query => destinations.filter(t => matchesPlace(t, query)).map(t => t.id)
+  assert.deepEqual(find('el morro'), ['us-pr'])
+  assert.deepEqual(find('chichen itza'), ['mx'])
+  assert.ok(find(' CA ').includes('us-ca'))
 })
 
 test('Only web addresses become shortcuts and invalid URLs do not become searches', () => {

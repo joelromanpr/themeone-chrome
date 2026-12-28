@@ -17,7 +17,7 @@ body {
   height: 100%;
   pointer-events: none;
 }
-#wall { background-position: center; background-size: cover; }
+#wall { background-position: var(--focus, 50%) center; background-size: cover; }
 #wall::after {
   content: '';
   background: linear-gradient(#0007, transparent 25% 73%, #0005),
@@ -156,6 +156,9 @@ button.glass:hover, #links a:hover .badge, #links > button:hover .badge {
 #switcher .round .icon { width: 18px; height: 18px; }
 #current { padding: 0 10px; font-weight: 700; }
 #current .icon { color: var(--accent); }
+#current span { text-align: left; line-height: 1.25; }
+#current small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) { #current small { display: none; } }
 .divider { background: #ffffff35; width: 1px; height: 18px; margin: 0 3px; }
 #shortcut { width: 380px; }
 #editor { padding: 24px; display: grid; gap: 20px; }

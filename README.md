@@ -1,6 +1,6 @@
 # ThemeOne for Chrome
 
-A New Tab page with 25 themes, a clock, search, and up to eight shortcuts. Start with Matrix Signal’s digital rain or pick a different view from the toolbar.
+A New Tab page with 155 themes, a clock, search, and up to eight shortcuts. Start with Matrix Signal’s digital rain or open a window onto Old San Juan.
 
 ![Matrix Signal with mint digital rain above a neon skyline](docs/matrix.webp)
 
@@ -13,6 +13,7 @@ A New Tab page with 25 themes, a clock, search, and up to eight shortcuts. Start
 ## Make it yours
 
 - **Themes** opens the collection. Filter by category, save favorites with the heart, or shuffle. The toolbar icon follows your accent color and opens the picker even while another site is open.
+- **Country** includes 130 places, with a landmark for every U.S. state, Washington, D.C., and the territories. Try “El Morro” for Puerto Rico or “CA” under U.S. states for California.
 - **Customize** remembers each theme’s accent and dimming. Matrix Signal also lets you change the rain density, pause it, or turn it off. System reduced motion keeps the rain still.
 - **Shortcuts** can be edited with the three-dot menu. Use **Alt + /** to focus the page’s search field. Chrome keeps your default search provider.
 - **High contrast** and the clock, search, and shortcut controls apply across themes.

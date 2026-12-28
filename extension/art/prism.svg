@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sky" cx=".62" cy=".08" r=".97">
+      <stop stop-color="#432286"/>
+      <stop offset=".47" stop-color="#190c46"/>
+      <stop offset="1" stop-color="#0b0831"/>
+    </radialGradient>
+    <linearGradient id="foil" x1="0" y1=".27" x2=".97" y2=".56">
+      <stop stop-color="#6220fc"/>
+      <stop offset=".21" stop-color="#f5bbff"/>
+      <stop offset=".31" stop-color="#fb62ea"/>
+      <stop offset=".38" stop-color="#9b2fb1"/>
+      <stop offset=".54" stop-color="#421578"/>
+      <stop offset=".62" stop-color="#7023cf"/>
+      <stop offset=".69" stop-color="#db8efa"/>
+      <stop offset=".73" stop-color="#f8dfff"/>
+      <stop offset=".78" stop-color="#8976f9"/>
+      <stop offset=".91" stop-color="#260c60"/>
+      <stop offset="1" stop-color="#3c3be0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2=".72" y2=".79">
+      <stop stop-color="#c6a2ff"/>
+      <stop offset=".24" stop-color="#794fff"/>
+      <stop offset=".4" stop-color="#4731cd"/>
+      <stop offset=".51" stop-color="#b9d4fb"/>
+      <stop offset=".58" stop-color="#7b86f8"/>
+      <stop offset=".67" stop-color="#3b14ae"/>
+      <stop offset=".83" stop-color="#231261"/>
+      <stop offset=".97" stop-color="#c475fd"/>
+      <stop offset="1" stop-color="#ffcada"/>
+    </linearGradient>
+    <path id="edge" d="M-405 65C512-431 22 861 947 786S1682 1382 1696 1410"/>
+    <g id="ridge" fill="none">
+      <use xlink:href="#edge" stroke="url(#foil)" stroke-width="18"/>
+      <use xlink:href="#edge" stroke="url(#glass)" stroke-width="8"/>
+      <use xlink:href="#edge" stroke="#fff" stroke-opacity=".72" stroke-width="1.3"/>
+    </g>
+    <g id="four">
+      <use xlink:href="#ridge"/>
+      <use xlink:href="#ridge" transform="translate(-6 10) rotate(-.3)"/>
+      <use xlink:href="#ridge" transform="translate(-12 20) rotate(-.6)"/>
+      <use xlink:href="#ridge" transform="translate(-18 30) rotate(-.9)"/>
+    </g>
+    <g id="ribbon">
+      <use xlink:href="#four"/>
+      <use xlink:href="#four" transform="translate(-24 40) rotate(-1.2)"/>
+      <use xlink:href="#four" transform="translate(-48 80) rotate(-2.4)"/>
+      <use xlink:href="#four" transform="translate(-72 120) rotate(-3.6)"/>
+      <use xlink:href="#four" transform="translate(-96 160) rotate(-4.8)"/>
+      <use xlink:href="#four" transform="translate(-120 200) rotate(-6)"/>
+      <use xlink:href="#four" transform="translate(-144 240) rotate(-7.2)"/>
+      <use xlink:href="#four" transform="translate(-168 280) rotate(-8.4)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <use xlink:href="#ribbon" transform="translate(80 50) rotate(-3)"/>
+  <use xlink:href="#ribbon" transform="translate(1620 920) rotate(182) scale(1.14 1)"/>
+</svg>

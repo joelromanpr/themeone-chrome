@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="plinth" x1="0" y1=".15" x2=".94" y2=".53">
+      <stop stop-color="#d04c39"/>
+      <stop offset=".24" stop-color="#731733"/>
+      <stop offset="1" stop-color="#1f0612"/>
+    </linearGradient>
+    <linearGradient id="nickel" x2="0" y2="1">
+      <stop stop-color="#8d8683"/>
+      <stop offset=".18" stop-color="#fffaf3"/>
+      <stop offset=".48" stop-color="#ccbeb7"/>
+      <stop offset=".86" stop-color="#403f42"/>
+      <stop offset="1" stop-color="#87807c"/>
+    </linearGradient>
+    <linearGradient id="wax" x1=".12" y1=".22" x2=".74" y2=".91">
+      <stop stop-color="#111019"/>
+      <stop offset=".28" stop-color="#030305"/>
+      <stop offset=".4" stop-color="#17161e"/>
+      <stop offset=".47" stop-color="#2a2832"/>
+      <stop offset=".52" stop-color="#07070c"/>
+      <stop offset=".69" stop-color="#19141d"/>
+      <stop offset="1" stop-color="#050406"/>
+    </linearGradient>
+    <radialGradient id="glare">
+      <stop stop-color="#ffece0" stop-opacity=".67"/>
+      <stop offset=".44" stop-color="#fffbf3" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#ebe4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="label" cy=".12" cx=".19" r="1">
+      <stop stop-color="#ff9455"/>
+      <stop offset="1" stop-color="#e53a21"/>
+    </radialGradient>
+    <clipPath id="disc"><circle r="556"/></clipPath>
+    <g id="track" stroke="#998f96" stroke-width="1.2" opacity=".36" fill="none">
+      <circle r="535"/><circle r="530"/><circle r="525"/><circle r="520"/>
+      <circle r="515"/><circle r="510"/><circle r="505"/><circle r="500"/>
+    </g>
+    <g id="band">
+      <use xlink:href="#track"/>
+      <use xlink:href="#track" transform="scale(.927)"/>
+      <use xlink:href="#track" transform="scale(.86)"/>
+    </g>
+  </defs>
+  <path fill="url(#plinth)" d="M0 0h1600v900H0z"/>
+  <g transform="translate(-340 116) rotate(-15)">
+    <path fill="#15060d" opacity=".38" d="M0 18h510v930H0z"/>
+    <path fill="#faddb6" d="M0 0h500v930H0z"/>
+    <path fill="#f85227" d="M0 14h486v905H0z"/>
+    <path fill="#2a131e" d="M0 101Q432 101 432 519T0 937Z"/>
+    <path fill="#f85227" d="M0 211Q330 211 330 519T0 827Z"/>
+    <path fill="#faddb6" d="M0 312Q230 312 230 519T0 726Z"/>
+  </g>
+  <g transform="translate(1430 410)">
+    <circle cy="26" r="599" fill="#170c16" opacity=".5"/>
+    <circle r="593" fill="#21151d" stroke="url(#nickel)" stroke-width="8"/>
+    <circle r="575" fill="#060509" stroke="#594349" stroke-width="2"/>
+    <circle r="557" fill="url(#wax)" stroke="#a4918a" stroke-width="3"/>
+    <g clip-path="url(#disc)">
+      <g transform="rotate(-33)">
+        <ellipse cx="-528" rx="531" ry="123" fill="url(#glare)"/>
+        <ellipse cx="-476" cy="-59" rx="400" ry="40" fill="url(#glare)" opacity=".58"/>
+        <ellipse cx="496" rx="470" ry="111" fill="url(#glare)"/>
+      </g>
+      <ellipse rx="95" ry="423" cy="512" fill="url(#glare)" transform="rotate(19)" opacity=".56"/>
+      <ellipse rx="162" ry="359" cy="-480" fill="url(#glare)" transform="rotate(17)" opacity=".38"/>
+    </g>
+    <use xlink:href="#band"/>
+    <use xlink:href="#band" transform="scale(.783)"/>
+    <use xlink:href="#band" transform="scale(.612)"/>
+    <use xlink:href="#band" transform="scale(.477)"/>
+    <circle r="198" fill="none" stroke="#625158" stroke-width="1.6"/>
+    <g transform="rotate(25)">
+      <circle r="175" fill="url(#label)"/>
+      <path d="M-175 0a175 175 0 0 1 350 0Z" fill="#ff7843"/>
+      <circle r="162" fill="none" stroke="#3d1c20" stroke-width="1.8"/>
+      <path d="M-160 0h320M-158 16h316M-103 123h206" fill="none" stroke="#3d1c20" stroke-width="2"/>
+      <circle r="37" fill="#e0492c" stroke="#ff9e62" stroke-width="2"/>
+      <circle r="15" fill="#451823"/>
+      <circle r="11" fill="url(#nickel)"/>
+    </g>
+  </g>
+  <g transform="translate(1010 842) rotate(-65)">
+    <circle cx="-9" cy="16" r="83" fill="#040204" opacity=".58"/>
+    <circle r="78" fill="#17121a" stroke="url(#nickel)" stroke-width="8"/>
+    <circle r="54" fill="url(#nickel)"/>
+    <path d="M-107 0H330L440-65" stroke="#060307" stroke-width="29" fill="none" opacity=".5" transform="translate(-16 15)"/>
+    <path d="M-109-13H330V13H-109Z" fill="url(#nickel)"/>
+    <path d="M-52-42h94v84h-94Z" fill="#15141a" stroke="#8d8683" stroke-width="3"/>
+    <circle r="21" fill="url(#nickel)"/>
+    <g transform="translate(324) rotate(-32)">
+      <path fill="url(#nickel)" d="M-3-13h105v26H-3Z"/>
+      <path fill="#141118" stroke="#625459" stroke-width="3" d="M68-16l26-16h103v64H94L68 16Z"/>
+      <path fill="url(#nickel)" d="M112-27h12v-49h-12Z"/>
+      <path fill="#fe6b33" d="M184-32h14v64h-14Z"/>
+      <circle cx="151" cy="-16" r="7" fill="url(#nickel)"/>
+      <circle cx="151" cy="16" r="7" fill="url(#nickel)"/>
+    </g>
+  </g>
+</svg>

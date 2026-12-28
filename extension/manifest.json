@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "ThemeOne — New Tab Themes",
+  "short_name": "ThemeOne",
+  "version": "1.0.0",
+  "description": "Style your New Tab with 25 original themes, Matrix Signal rain, a customizable clock, search and shortcuts. Saved locally.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Change your ThemeOne theme",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage", "search"],
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

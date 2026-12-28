@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="dust" width="332" height="297" patternUnits="userSpaceOnUse">
+      <path stroke="#ccceea" stroke-width="1.2" stroke-linecap="round" opacity=".55"
+        d="M12 257h.1M178 53h.1M42 148h.1M182 166h.1M326 57h.1M241 118h.1M286 230h.1M129 231h.1M87 262h.1M312 181h.1M253 23h.1M109 98h.1M152 108h.1"/>
+      <circle fill="#fff7e9" cx="54" cy="64" r=".85"/>
+      <circle fill="#ffce99" cx="253" cy="204" r=".76"/>
+    </pattern>
+    <radialGradient id="corona">
+      <stop offset=".424" stop-color="#fff"/>
+      <stop offset=".427" stop-color="#fff3c8"/>
+      <stop offset=".431" stop-color="#fcac67"/>
+      <stop offset=".442" stop-color="#a34e2e"/>
+      <stop offset=".465" stop-color="#63291b" stop-opacity=".9"/>
+      <stop offset=".54" stop-color="#6e3017" stop-opacity=".45"/>
+      <stop offset=".68" stop-color="#673019" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#743928" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#fffde6"/>
+      <stop offset=".09" stop-color="#fff5c9" stop-opacity=".96"/>
+      <stop offset=".27" stop-color="#ffb958" stop-opacity=".64"/>
+      <stop offset=".5" stop-color="#ff742a" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#d4520f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon" cx=".82" cy=".63" r=".84">
+      <stop stop-color="#000001"/>
+      <stop offset=".91" stop-color="#010102"/>
+      <stop offset="1" stop-color="#150902"/>
+    </radialGradient>
+    <ellipse id="ray" rx="278" ry="1.6" fill="url(#flare)"/>
+  </defs>
+  <path fill="#040406" d="M0 0h1600v900H0z"/>
+  <path fill="url(#dust)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#dust)" transform="rotate(-23) scale(.67)" d="M-600 0h3000v2300H-600z"/>
+  <g transform="translate(1430 465)">
+    <circle r="800" fill="url(#corona)"/>
+    <circle r="340" fill="url(#moon)"/>
+    <g transform="rotate(30) translate(-340 0)">
+      <circle r="255" fill="url(#flare)" opacity=".65"/>
+      <ellipse rx="30" ry="99" fill="url(#flare)"/>
+      <circle r="61" fill="url(#flare)"/>
+      <use xlink:href="#ray" transform="rotate(-30)"/>
+      <use xlink:href="#ray" transform="rotate(47) scale(.48)"/>
+      <use xlink:href="#ray" transform="rotate(-73) scale(.37)"/>
+      <use xlink:href="#ray" transform="rotate(-18) scale(.41)"/>
+      <circle r="12" fill="#fffef3"/>
+    </g>
+  </g>
+</svg>

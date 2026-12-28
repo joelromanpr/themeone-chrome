@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="6.5" cy="6.5" r="2.6" fill="#202124"/>
+    </pattern>
+    <pattern id="stripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path fill="#202124" d="M0 0h8v16H0z"/>
+    </pattern>
+    <path id="arch" d="M0-475V0a192 192 0 0 0 384 0V-475Z"/>
+  </defs>
+  <path fill="#f2e9d6" d="M0 0h1600v900H0z"/>
+  <path fill="#202124" d="M0 0h218v328H0z"/>
+  <path fill="#ecac2e" d="M218 0h489L218 328z"/>
+  <circle cx="216" cy="328" r="216" fill="#e94225"/>
+  <path fill="#ba231a" d="M0 328a216 216 0 0 1 216-216v216z"/>
+  <circle cx="514" cy="247" r="82" fill="url(#dots)"/>
+  <path fill="#204295" d="M0 544h432L76 900H0z"/>
+  <path fill="#202124" d="M216 544a216 216 0 0 1 216-216v216z"/>
+  <circle cx="216" cy="328" r="11" fill="#f2e9d6"/>
+  <g transform="translate(391 939) rotate(-135)" fill="#202124">
+    <use xlink:href="#arch"/>
+    <use xlink:href="#arch" transform="translate(20 0) scale(.896)" fill="#f2e9d6"/>
+    <use xlink:href="#arch" transform="translate(40 0) scale(.792)"/>
+    <use xlink:href="#arch" transform="translate(60 0) scale(.688)" fill="#f2e9d6"/>
+    <use xlink:href="#arch" transform="translate(80 0) scale(.584)"/>
+    <use xlink:href="#arch" transform="translate(100 0) scale(.48)" fill="#f2e9d6"/>
+    <use xlink:href="#arch" transform="translate(120 0) scale(.376)"/>
+    <use xlink:href="#arch" transform="translate(140 0) scale(.272)" fill="#f2e9d6"/>
+    <use xlink:href="#arch" transform="translate(160 0) scale(.168)" fill="#e94225"/>
+  </g>
+  <path fill="#204295" d="M1204 0h396v396a396 396 0 0 1-396-396Z"/>
+  <circle cx="1402" cy="173" r="118" fill="#f2e9d6"/>
+  <circle cx="1402" cy="173" r="114" fill="url(#stripes)"/>
+  <path fill="#e94225" d="M1600 231v669h-310V541a310 310 0 0 1 310-310Z"/>
+  <circle cx="1290" cy="622" r="201" fill="#ecac2e"/>
+  <path fill="#ed6d1f" d="M1290 421a201 201 0 0 1 0 402Z"/>
+  <path fill="#202124" d="M1600 483v417h-417z"/>
+  <path fill="url(#stripes)" d="M765 900l285-285v285Z"/>
+</svg>

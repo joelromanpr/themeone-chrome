@@ -1,0 +1,41 @@
+# Packaged extensions and local signing credentials
+/dist/
+*.crx
+*.zip
+*.pem
+*.key
+*.p12
+.env
+.env.*
+!.env.example
+*.local
+/credentials.json
+/client_secret*.json
+
+# Development tools and test output
+node_modules/
+.cache/
+*.log
+/coverage/
+/playwright-report/
+/test-results/
+
+# Disposable browser profiles
+/.chrome-profile*/
+/chrome-profile*/
+/user-data-dir/
+
+# Editor and OS metadata
+.idea/
+.vscode/
+*.iml
+*.swp
+.DS_Store
+Thumbs.db
+
+# Chrome-generated extension metadata and local Web Store OAuth files
+/extension/_metadata/
+/.webstore*/
+*.pfx
+*.jks
+/refresh-token.json

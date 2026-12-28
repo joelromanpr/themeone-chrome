@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="newtab.css">
+  <script type="module" src="newtab.js"></script>
+</head>
+<body>
+  <div id="wall" aria-hidden="true"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <header>
+    <div class="wordmark"><svg viewBox="0 0 44 38" aria-hidden="true"><path d="M7 1h37l-6 11H1zm10 15h13L19 37H6z"/><path opacity=".64" d="M34 16h8L31 37h-8z"/></svg>ThemeOne</div>
+    <div class="row">
+      <button class="glass" id="themes" aria-haspopup="dialog">Themes</button>
+      <button class="glass round" id="settings" aria-haspopup="dialog"></button>
+    </div>
+  </header>
+  <main id="dashboard">
+    <div id="clock">
+      <time id="time" dir="ltr"><span id="hour"></span><span class="colon"></span><span id="minute"></span><span id="period"></span></time>
+      <div id="date"></div>
+    </div>
+    <form id="search" class="glass" role="search">
+      <input id="query" aria-label="Search the web or enter a URL" aria-keyshortcuts="Alt+/" placeholder="Search the web or enter a URL" autocomplete="off" spellcheck="false" required>
+      <button class="round primary" aria-label="Go"></button>
+    </form>
+    <nav id="links" aria-label="Shortcuts"></nav>
+  </main>
+  <footer>
+    <div id="switcher" class="glass row">
+      <button id="current" aria-haspopup="dialog"></button>
+      <span class="divider"></span>
+      <button id="prev" class="round"></button>
+      <button id="next" class="round"></button>
+    </div>
+    <div class="row">
+      <button id="pause" class="glass round"></button>
+      <button id="shuffle" class="glass round"></button>
+      <button id="fullscreen" class="glass round"></button>
+    </div>
+  </footer>
+  <dialog id="drawer" aria-label="ThemeOne"><div id="picker"></div></dialog>
+  <dialog id="shortcut" aria-labelledby="link-title">
+    <form id="editor">
+      <h2 id="link-title">Add shortcut</h2>
+      <label>Name<input id="link-name" placeholder="My shortcut" required maxlength="24" autofocus></label>
+      <label>Address<input id="link-url" placeholder="https://example.com" required maxlength="2048" autocapitalize="none" spellcheck="false"></label>
+      <div class="row">
+        <button type="button" id="remove">Remove</button>
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

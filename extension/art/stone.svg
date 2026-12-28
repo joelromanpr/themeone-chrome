@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="paper" x1="0" y1=".78" x2="1" y2=".24">
+      <stop stop-color="#d5c5b2"/>
+      <stop offset=".53" stop-color="#f3ede3"/>
+      <stop offset="1" stop-color="#d0bba2"/>
+    </linearGradient>
+    <linearGradient id="chalk" x1=".1" y1=".36" x2=".89" y2=".74">
+      <stop stop-color="#d7c5ac"/>
+      <stop offset=".35" stop-color="#f4ebde"/>
+      <stop offset=".69" stop-color="#fcf7ee"/>
+      <stop offset="1" stop-color="#d9c8b4"/>
+    </linearGradient>
+    <linearGradient id="sand" x1=".1" y1=".55" x2=".93" y2=".68">
+      <stop stop-color="#fffbf2"/>
+      <stop offset=".42" stop-color="#dfd1bb"/>
+      <stop offset=".74" stop-color="#bfaa91"/>
+      <stop offset="1" stop-color="#f2e4d1"/>
+    </linearGradient>
+    <filter id="floating" x="-20%" width="140%" y="-20%" height="155%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="21" result="blur"/>
+      <feOffset in="blur" dx="-8" dy="21" result="offset"/>
+      <feFlood flood-color="#6a4723" flood-opacity=".28"/>
+      <feComposite in2="offset" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="crest" d="M-30 996V355C190 330 273 470 390 595S655 825 992 755Q1210 710 1330 995Z"/>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h1600v900H0z"/>
+  <g stroke="#fffaf1" stroke-opacity=".7" stroke-width="2" filter="url(#floating)">
+    <use xlink:href="#crest" fill="url(#chalk)" transform="translate(1600 885) rotate(180)"/>
+    <use xlink:href="#crest" fill="url(#chalk)" transform="translate(0 -20)"/>
+  </g>
+  <g stroke="#fffaf1" stroke-opacity=".73" stroke-width="2" filter="url(#floating)">
+    <use xlink:href="#crest" fill="url(#sand)" transform="translate(1680 795) rotate(180)"/>
+    <use xlink:href="#crest" fill="url(#sand)" transform="translate(-95 75)"/>
+  </g>
+  <path d="M675 990C1215 812 1102 440 1650 329V995Z" stroke="#faf5ec" stroke-width="2" fill="url(#chalk)" filter="url(#floating)"/>
+  <path d="M965 990C1356 825 1270 562 1650 469V995Z" stroke="#fffaf1" stroke-width="2" fill="url(#sand)" filter="url(#floating)"/>
+</svg>

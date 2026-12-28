@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="cyanotype" cx=".57" cy=".34" r=".88">
+      <stop stop-color="#0834af"/>
+      <stop offset=".6" stop-color="#073ea0"/>
+      <stop offset="1" stop-color="#002269"/>
+    </radialGradient>
+    <pattern id="fine" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" fill="none" stroke="#9be6ff" opacity=".19"/>
+    </pattern>
+    <pattern id="work" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path fill="url(#fine)" d="M0 0h120v120H0Z"/>
+      <path d="M0 120V0H120" fill="none" stroke="#a4eeff" opacity=".33" stroke-width="1.8"/>
+      <path d="M0 7V0H7M113 0h7M0 113v7" stroke="#bde2ff"/>
+    </pattern>
+    <pattern id="cells" width="16" height="12" patternUnits="userSpaceOnUse">
+      <rect width="15" height="11" fill="#123580" stroke="#bdeaff"/>
+    </pattern>
+    <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0v5" stroke="#d3ffff"/>
+    </pattern>
+    <g id="quadrant">
+      <path d="M0-25V25M-25 0H25"/>
+      <circle r="12"/>
+      <circle r="3" fill="#e0fcff"/>
+    </g>
+    <g id="array">
+      <path d="M0-4h100v8H0Z" fill="#0a397c"/>
+      <g transform="translate(87 -60)">
+        <path d="M0 0h240v120H0Z" fill="url(#cells)" stroke-width="2"/>
+        <path d="M80 0v120M160 0v120M0 60h240" stroke-width="3"/>
+      </g>
+    </g>
+    <g id="satellite" stroke-width="1.8">
+      <use xlink:href="#array"/>
+      <use xlink:href="#array" transform="scale(-1 1)"/>
+      <path d="M-37-77h74v136h-74Z" fill="#07368e"/>
+      <path d="M-37-77h20v136h-20ZM17-77h20v136H17Z" fill="url(#shade)"/>
+      <path d="M-43-69h86v10h-86ZM-39 52h78v12h-78Z" fill="#07368e"/>
+      <path d="M-40-42h80M-40 34h80M-33 65l-12 23h90L33 65M-15-77l-3-31h36l-3 31Z"/>
+      <path d="M-61-123Q0-68 61-123ZM-61 123Q0 62 61 123Z" fill="url(#shade)"/>
+      <path d="M-55-123l55-43 55 43M0-123v-48M-55 123l55 32 55-32M0 123v35"/>
+      <circle cy="-168" r="5"/>
+      <circle r="25" fill="#07368e"/>
+      <circle r="18" fill="url(#shade)"/>
+      <circle r="11" fill="#07368e"/>
+    </g>
+    <g id="latitudes">
+      <ellipse cy="269" rx="76" ry="12"/>
+      <ellipse cy="247" rx="131" ry="21"/>
+      <ellipse cy="215" rx="179" ry="28"/>
+      <ellipse cy="172" rx="220" ry="35"/>
+      <ellipse cy="120" rx="251" ry="40"/>
+      <ellipse cy="62" rx="273" ry="44"/>
+    </g>
+    <g id="planet">
+      <circle r="280" stroke-width="2"/>
+      <ellipse rx="280" ry="45"/>
+      <use xlink:href="#latitudes"/>
+      <use xlink:href="#latitudes" transform="scale(1 -1)"/>
+      <ellipse rx="270" ry="280" transform="rotate(-31)"/>
+      <ellipse rx="239" ry="280" transform="rotate(-16)"/>
+      <ellipse rx="196" ry="280" transform="rotate(-9)"/>
+      <ellipse rx="138" ry="280" transform="rotate(-5)"/>
+      <ellipse rx="71" ry="280" transform="rotate(-2.5)"/>
+      <path d="M0-392V392"/>
+    </g>
+  </defs>
+  <path fill="url(#cyanotype)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#work)" d="M0 0h1600v900H0z"/>
+  <g fill="none" stroke="#bdecff">
+    <g transform="translate(144 571) rotate(23)">
+      <use xlink:href="#planet"/>
+      <use xlink:href="#planet" transform="scale(-1 1)" opacity=".53"/>
+      <circle r="321" stroke-dasharray="1 6" stroke-width="13"/>
+      <circle r="339" stroke-width="2"/>
+      <circle r="375" stroke-dasharray="52 11 2 11"/>
+      <ellipse rx="575" ry="103" opacity=".88" stroke-width="1.8"/>
+      <path d="M-690 0H820M-95-360H95M-95 360H95" stroke-dasharray="11 4"/>
+      <use xlink:href="#quadrant" x="339"/>
+      <use xlink:href="#quadrant" y="-339"/>
+      <circle cx="498" cy="-51" r="16" fill="#bdecff"/>
+    </g>
+    <g transform="translate(1356 358) rotate(34)">
+      <circle r="214" stroke-dasharray="32 13 2 13"/>
+      <circle r="223"/>
+      <circle r="249" stroke-dasharray="1 7.7" stroke-width="8"/>
+      <circle r="294" opacity=".6"/>
+      <path d="M-387 0H387M0-354V354M-335 67V-67M335 67V-67"/>
+      <use xlink:href="#quadrant" y="294"/>
+      <use xlink:href="#quadrant" y="-294"/>
+      <use xlink:href="#satellite"/>
+    </g>
+    <g stroke-width="1.4" opacity=".83">
+      <path d="M144 571L1356 358M144 571L1137 968" stroke-dasharray="19 6 2 6"/>
+      <path d="M-41 91Q908-165 1356 358T1944 881M-41 63Q890-209 1368 347T1944 850"/>
+      <path d="M882 956Q1278 705 1646 764M845 963Q1244 677 1646 745" stroke-dasharray="49 9"/>
+      <use xlink:href="#quadrant" x="388" y="9"/>
+      <use xlink:href="#quadrant" x="1257" y="791"/>
+    </g>
+  </g>
+</svg>

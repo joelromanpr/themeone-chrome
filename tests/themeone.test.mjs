@@ -38,7 +38,7 @@ test('Country includes every state and territory and supports landmark searches'
 test('Only web addresses become shortcuts and invalid URLs do not become searches', () => {
   assert.equal(shortcutUrl('example.org:8443'), 'https://example.org:8443/')
   assert.equal(shortcutUrl('http://localhost:8000'), 'http://localhost:8000/')
-  for (const unsafe of ['https://me:secret@example.org', 'chrome://settings', 'file:///tmp/demo', 'https://']) {
+  for (const unsafe of ['https://me:secret@example.org', '//me:secret@example.org', 'chrome://settings', 'file:///tmp/demo', 'https://']) {
     assert.equal(shortcutUrl(unsafe), null)
     assert.equal(destination(unsafe), null)
   }

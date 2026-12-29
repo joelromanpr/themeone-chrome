@@ -84,7 +84,7 @@ export function shortcutUrl(value) {
 // Never submit a rejected address (including embedded credentials) as a search.
 export function destination(value) {
   const text = value.trim()
-  if (!text) return null
+  if (!text || text.startsWith('//')) return null
   const address = /^(?:[a-z][\w+.-]*:\/\/|https?:|[^\s/:]+:[^\s/]*@)/i.test(text) ||
     (/^(?:localhost|\[[\da-f:]+\]|[\w-]+(?:\.[\w-]+)+)(?::\d+)?(?:[/?#]|$)/i.test(text) && !/\s/.test(text))
   if (!address) return { text }

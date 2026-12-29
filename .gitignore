@@ -10,6 +10,7 @@
 *.p12
 *.pfx
 *.jks
+*.p8
 
 # Local settings and Chrome Web Store credentials at any depth
 .env
@@ -18,6 +19,10 @@
 *.local
 .webstore*/
 credentials*.json
+*oauth*token*.json
+access_token*.json
+access-token*.json
+.npmrc
 client_secret*.json
 client-secret*.json
 refresh_token*.json

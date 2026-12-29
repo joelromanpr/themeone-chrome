@@ -1,6 +1,8 @@
 # Contributing to ThemeOne
 
-Load `extension/` directly in Chrome using the [local installation steps](README.md#install-locally). After editing, reload the extension and open a fresh tab.
+Load `extension/` directly in Chrome using the [local installation steps](README.md#run-locally). After editing, reload the extension and open a fresh tab.
+
+For privacy or security issues, contact [joel@jrsosa.co](mailto:joel@jrsosa.co) privately. Leave personal information out of public issues and screenshots.
 
 ## Where to make changes
 
@@ -18,7 +20,14 @@ Keep assets local and controls usable with a keyboard. Explain any new permissio
 
 ## Edit Country illustrations
 
-The finished wallpapers live in `extension/art/places/`. Edit the scene modules in `scripts/places/` and run `node scripts/places/render.mjs` to regenerate the vector-based artwork and `extension/places.js`. Only this step needs [sharp](https://sharp.pixelplumbing.com/). Puerto Rico uses a separate finished illustration.
+Edit the scene modules in `scripts/places/`. Run these commands from the repository root to regenerate the 129 vector-based wallpapers and `extension/places.js`. Only this step needs [sharp](https://sharp.pixelplumbing.com/).
+
+```sh
+npm install --prefix scripts/places --no-save --no-package-lock sharp
+node scripts/places/render.mjs
+```
+
+Puerto Rico and 17 Originals are AI-generated WebP illustrations. The remaining eight Originals are SVGs. Edit those assets directly in `extension/art/`.
 
 ## Before opening a pull request
 
@@ -40,4 +49,4 @@ Target `main` with a focused change. Include the checks you ran and screenshots 
 - Set `version_name` to a dotted release date such as `2026.12.28`. Increment the numeric `version` for every Chrome update, including same-day fixes.
 - The build packages the files listed in `scripts/build.mjs`, manifest icons, and catalog artwork. Add new runtime files to the package list when needed. Keep credentials and personal Chrome profiles outside the project.
 - Upload only `dist/themeone.zip` to the Chrome Web Store. Publish the optional `dist/themeone-palettes.zip` alongside the extension on GitHub.
-- The build checks the public GitHub API without credentials before adding the repository link to Customize. Rebuild after making the repository public. The installed extension never polls GitHub.
+- The GitHub link in Customize comes from `homepage_url` in the manifest. Forks should update that URL before distribution.

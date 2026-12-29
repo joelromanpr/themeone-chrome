@@ -15,7 +15,8 @@ function archive(name, cwd, files) {
   const output = join(dist, name)
   // zip updates an existing archive in place, retaining files removed from source.
   rmSync(output, { force: true })
-  execFileSync('zip', ['-Xq', output, ...files.sort()], { cwd })
+  execFileSync('zip', ['-Xq', '-MM', output, ...files.sort()], { cwd })
+  execFileSync('zip', ['-Xqj', '-MM', output, 'LICENSE'], { cwd: root })
 }
 
 function rgb(hex) {
@@ -72,19 +73,5 @@ const files = [
 ]
 
 archive('themeone.zip', extension, files)
-// Check at packaging time only. Private and offline builds have no repository link.
-const repo = 'joelromanpr/themeone-chrome'
-const metadata = await fetch('https://api.github.com/repos/' + repo, { signal: AbortSignal.timeout(3000) })
-  .then(response => response.ok ? response.json() : null)
-  .catch(() => null)
-if (metadata?.visibility === 'public' && metadata.full_name === repo) {
-  const staging = join(dist, 'metadata')
-  mkdirSync(staging, { recursive: true })
-  manifest.homepage_url = 'https://github.com/' + repo
-  writeFileSync(join(staging, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
-  execFileSync('zip', ['-Xq', join(dist, 'themeone.zip'), 'manifest.json'], { cwd: staging })
-}
-console.log('Repository link:', manifest.homepage_url ?? 'hidden')
-
 archive('themeone-palettes.zip', palettes, manifests)
 console.log(`Packaged ThemeOne ${manifest.version_name} (v${version}) and ${manifests.length} Chrome palettes in dist/`)
